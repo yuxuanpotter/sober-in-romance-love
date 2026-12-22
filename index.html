@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5f1">
+<title>情思幾何｜戀愛心境與理智邊界測驗</title>
+<style>
+:root{--ink:#49404a;--muted:#93858e;--rose:#df8990;--rose2:#edaaa9;--lav:#b8acd2;--line:#f0d9d7;--paper:#fffdfb;--shadow:0 18px 55px rgba(110,76,85,.11)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 10% 10%,#f8e6e9 0,transparent 28%),radial-gradient(circle at 90% 20%,#eae8f5 0,transparent 30%),#fff8f4;color:var(--ink);font-family:ui-rounded,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.shell{width:min(760px,100%)}
+.brand{text-align:center;color:#a8878d;font-size:11px;letter-spacing:.3em;margin-bottom:16px}
+.panel{background:rgba(255,255,255,.91);border:1px solid #f2e3e0;border-radius:28px;padding:clamp(20px,5vw,40px);box-shadow:var(--shadow)}
+.hidden{display:none!important}
+.ornament{text-align:center;color:#d9989c;font-size:27px;margin:4px 0 12px}
+h1{text-align:center;font-size:clamp(28px,5vw,42px);letter-spacing:.06em;margin:8px 0 12px}
+.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;max-width:540px;margin:0 auto 22px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 25px}
+.pill{font-size:12px;color:#9c777e;border:1px solid #f0d9d7;background:#fff8f6;padding:7px 12px;border-radius:99px}
+.primary{border:0;border-radius:99px;padding:14px 27px;background:linear-gradient(135deg,#eaa0a2,#d77f8b);color:white;font:inherit;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 18px #e8b8ba66;transition:.2s}
+.primary:hover{transform:translateY(-2px)}
+.center{text-align:center}
+.progress-head{display:flex;justify-content:space-between;color:#a08d93;font-size:12px;margin-bottom:9px}
+.track{height:7px;border-radius:99px;background:#f5e9e7;overflow:hidden;margin-bottom:25px}
+.bar{height:100%;width:5%;border-radius:99px;background:linear-gradient(90deg,#eaa0a2,#b7a9d3);transition:width .25s}
+.q-number{font-size:12px;letter-spacing:.2em;color:#c18c91;margin-bottom:9px}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.6;margin:0 0 17px}
+.scene{overflow:hidden;border-radius:17px;border:1px solid #eee1df;margin:3px 0 19px;background:#f6eeee}
+.scene svg{display:block;width:100%;height:auto}
+.answers{display:grid;gap:10px}
+.answer{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px 15px;border:1.5px solid #f0d9d7;border-radius:15px;background:#fffdfc;color:#554c55;font:inherit;line-height:1.55;cursor:pointer;transition:.18s}
+.answer:hover{border-color:#dc999c;background:#fff7f5;transform:translateY(-1px)}
+.answer.selected{border-color:#d9818d;background:#fff3f1}
+.answer:focus-visible,.primary:focus-visible,.ghost:focus-visible{outline:3px solid #c4b5dc;outline-offset:3px}
+.letter{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#f8e9e8;color:#bd7e83;font-size:12px;font-weight:700}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.ghost{border:0;background:transparent;color:#9d8b91;padding:10px 8px;font:inherit;cursor:pointer}
+.ghost:disabled{opacity:.35;cursor:not-allowed}
+.result-kicker{text-align:center;color:#bd858b;font-size:12px;letter-spacing:.25em}
+.result-name{text-align:center;color:#896e91;font-size:clamp(28px,6vw,44px);margin:12px 0}
+.result-poem{text-align:center;color:#b18b9b;font-size:16px;letter-spacing:.12em;margin:0 0 16px;font-family:serif}
+.score-wrap{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
+.score{font-size:56px;font-weight:800;color:#d77f89;line-height:1}
+.score-caption{font-size:12px;line-height:1.6;color:#9c8d93}
+.meter{height:12px;border-radius:99px;background:#f2e7e7;overflow:hidden;margin:22px 0 8px}
+.meter-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#b8b4d9,#e9a0a0)}
+.range{display:flex;justify-content:space-between;color:#a39398;font-size:11px}
+.description{text-align:center;color:#756b75;line-height:1.95;max-width:530px;margin:23px auto}
+.note{margin-top:22px;padding:14px 16px;border-radius:15px;background:#fbf5f5;color:#93858b;font-size:12px;line-height:1.8}
+.footer{text-align:center;color:#b5a6a9;font-size:11px;margin-top:17px;letter-spacing:.08em}
+@media(max-width:520px){body{padding:12px 9px}.panel{border-radius:23px;padding:20px 15px}.answer{padding:12px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="brand">情思幾何｜戀愛心境與理智邊界測驗</div>
+
+<section class="panel" id="intro">
+ <div class="ornament">♡　✦　♡</div>
+ <h1>半生風月，幾分清醒？</h1>
+ <p class="subtitle">心動有很多種模樣：可能是一句剛好的回覆，也可能是某個不經意的小細節。<br>心境寓言・二十問。</p>
+ <div class="pills">
+  <span class="pill">20 道原創情境題</span>
+  <span class="pill">7 道圖片題</span>
+  <span class="pill">8 種心動類型</span>
+ </div>
+ <p class="subtitle" style="font-size:12px;margin-bottom:24px">請選最接近你真實反應的答案，完成後才會顯示結果。</p>
+ <div class="center"><button class="primary" id="start">開始測驗　→</button></div>
+</section>
+
+<section class="panel hidden" id="quiz" aria-live="polite">
+ <div class="progress-head">
+  <span id="progressLabel">QUESTION 01 / 20</span>
+  <span id="percent">5%</span>
+ </div>
+ <div class="track"><div class="bar" id="bar"></div></div>
+ <div class="q-number" id="qNum">NO. 01</div>
+ <h2 class="question" id="question"></h2>
+ <div class="scene hidden" id="scene"></div>
+ <div class="answers" id="answers"></div>
+ <div class="nav">
+  <button class="ghost" id="prev">← 上一題</button>
+  <span id="savedHint" style="font-size:11px;color:#b6a5a9">選擇一個最像你的答案</span>
+  <button class="ghost" id="next" disabled>下一題 →</button>
+ </div>
+</section>
+
+<section class="panel hidden" id="result">
+ <div class="ornament">✧　♡　✧</div>
+ <div class="result-kicker">YOUR HEART PROFILE</div>
+ <h2 class="result-name" id="tierName"></h2>
+ <p class="result-poem" id="tierPoem"></p>
+ <div class="score-wrap">
+  <div class="score" id="score"></div>
+  <div class="score-caption"> / 80<br>戀愛腦指數</div>
+ </div>
+ <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+ <div class="range"><span>清醒自持</span><span>滿心星潮</span></div>
+ <p class="description" id="description"></p>
+ <div class="note" id="rangeText"></div>
+ <div class="center" style="margin-top:24px">
+  <button class="primary" id="restart">再測一次　↻</button>
+ </div>
+</section>
+
+<div class="footer">GENTLE REMINDER · 喜歡別人，也別忘了喜歡自己</div>
+</main>
+
+<script>
+const QUESTIONS = [
+{
+q:"你們一起做完社團海報，對方傳來：「剛剛那個配色，只有你會想到欸。」你會？",
+options:[
+"哈哈，剛好想到而已！成品好看比較重要。",
+"你也很會搭啊，下次可以再一起做。",
+"你是認真覺得好看，還是只是在稱讚我？",
+"那你要記得，以後有這種事第一個找我。"
+],
+kind:"text",scene:null,scores:[2,3,1,4]
+},
+{
+q:"對方把你上次隨口提過的飲料口味記住了，下次見面時順手買給你。你會？",
+options:[
+"道謝收下，覺得對方記性很好。",
+"有點驚喜，也記住對方的貼心。",
+"回家後還會想：他是不是特別留意我？",
+"把這件事當成重要暗號，開始期待下一次見面。"
+],
+kind:"text",scene:null,scores:[3,1,4,2]
+},
+{
+q:"對話情境：你傳了活動照片，對方這樣回。你會怎麼回覆？",
+options:[
+"哈哈現場真的很熱鬧！",
+"你怎麼只注意到這個啦 😂",
+"下次有機會可以一起來啊。",
+"你有看到我嗎？我那時候還想說你會不會出現。"
+],
+kind:"image",scene:"chat1",scores:[2,3,1,4]
+},
+{
+q:"你們在圖書館各自讀書，對方默默把快沒水的筆換成一支新的，沒有特別說什麼。你會？",
+options:[
+"自然說聲謝謝，繼續讀書。",
+"覺得這種小小的照顧很溫暖。",
+"開始留意對方是不是也常照顧別人。",
+"整個下午都記得這個舉動，忍不住想很多。"
+],
+kind:"text",scene:null,scores:[2,1,4,3]
+},
+{
+q:"朋友臨時揪你去看展，剛好對方也會去。你會？",
+options:[
+"照原本的心情去看展，不特別安排。",
+"期待能遇到，遇到就自然打招呼。",
+"會稍微想一下穿搭和到場時間。",
+"開始想像整場展覽會不會變成你們的約會。"
+],
+kind:"text",scene:null,scores:[2,3,1,4]
+},
+{
+q:"對話情境：你分享一張窗邊夕陽照，對方回覆。你會怎麼回？",
+options:[
+"今天剛好路過，顏色很漂亮。",
+"你也喜歡這種天空嗎？",
+"下次看到好看的天空再傳給你。",
+"如果你也在旁邊，應該會更好看吧。"
+],
+kind:"image",scene:"chat2",scores:[3,4,2,1]
+},
+{
+q:"你們共同負責的事情告一段落，對方說：「之後沒有理由常常找你了。」你會？",
+options:[
+"回他：有事還是可以聯絡啊。",
+"笑著說：也可以找別的理由聊天。",
+"會想知道他是不是捨不得結束相處。",
+"很在意這句話，想立刻找出下一個一起做的事。"
+],
+kind:"text",scene:null,scores:[4,1,3,2]
+},
+{
+q:"你在整理相簿時，發現一張只有你們兩個都笑得很自然的合照。你會？",
+options:[
+"覺得照片不錯，留著就好。",
+"傳給對方，說這張拍得滿自然。",
+"放大看兩人的表情，回想當時的氣氛。",
+"把它設成收藏，偶爾拿出來看很久。"
+],
+kind:"image",scene:"photo",scores:[2,4,3,1]
+},
+{
+q:"對方問你：「如果週末突然空出半天，你最想去哪？」你會？",
+options:[
+"推薦一個自己一直想去的地方。",
+"問問對方喜歡什麼，再一起想。",
+"猜對方是不是在試探要不要約我。",
+"腦中已經排好兩個人的行程和細節。"
+],
+kind:"text",scene:null,scores:[2,1,4,3]
+},
+{
+q:"你們聊天聊到一半，對方傳來一張自己做的晚餐照片。你會？",
+options:[
+"看起來不錯，稱讚一下料理。",
+"問他怎麼做的，順便交換食譜。",
+"想知道他是不是特別想跟我分享日常。",
+"覺得像被邀請進他的生活，會反覆看照片。"
+],
+kind:"text",scene:null,scores:[2,4,3,1]
+},
+{
+q:"對話情境：你說今天有點累，對方回覆。你會怎麼回？",
+options:[
+"謝啦，我休息一下就好。",
+"今天事情有點多，明天應該就好了。",
+"你這樣問我，突然覺得有被關心到。",
+"如果你有空，想跟你聊一下，聽你說說話也好。"
+],
+kind:"image",scene:"chat3",scores:[2,3,4,1]
+},
+{
+q:"你們走到分岔路口，對方說：「我往這邊，你呢？」你會？",
+options:[
+"說再見，各自回家。",
+"多聊兩句再道別，覺得今天滿開心。",
+"會希望路程再多一點，捨不得太快分開。",
+"想找個順路的理由，讓這段同行延長一些。"
+],
+kind:"image",scene:"crossroad",scores:[2,4,3,1]
+},
+{
+q:"你發現對方把你推薦的書放進了自己的閱讀清單。你會？",
+options:[
+"覺得推薦成功，沒有多想。",
+"想知道他讀完後的心得。",
+"會期待他讀到某一段時想到我。",
+"開始想像你們以後還能交換很多喜歡的作品。"
+],
+kind:"text",scene:null,scores:[4,2,3,1]
+},
+{
+q:"聚會時大家在玩猜歌，對方剛好猜中你最喜歡的那首歌。你會？",
+options:[
+"覺得巧合很有趣，繼續玩。",
+"跟對方擊掌，說品味不錯。",
+"想知道他是不是記得我提過這首歌。",
+"心裡默默把這個巧合收藏成特別的回憶。"
+],
+kind:"image",scene:"music",scores:[2,1,3,4]
+},
+{
+q:"對方把一個有趣的迷因傳給你，說：「這個很像你。」你會？",
+options:[
+"回個笑哭表情，接著做自己的事。",
+"問他到底哪裡像，順勢聊幾句。",
+"想知道他平常是不是也常想到我。",
+"把迷因存起來，覺得這是你們之間的小默契。"
+],
+kind:"text",scene:null,scores:[3,2,1,4]
+},
+{
+q:"你們一起等公車，突然下起小雨，對方把傘往你這邊挪了一點。你會？",
+options:[
+"說謝謝，也提醒對方別淋濕。",
+"自然靠近一些，一起等車。",
+"會注意對方是不是只對我這樣。",
+"回家後還會想起那個瞬間，心情久久不散。"
+],
+kind:"image",scene:"rain",scores:[2,3,4,1]
+},
+{
+q:"你正在忙自己的計畫，對方突然問你晚上有沒有空。你會？",
+options:[
+"先確認自己的安排，再誠實回覆。",
+"如果有空就答應，沒空就另約時間。",
+"會想把原本的事情加快，看看能不能空出時間。",
+"即使很忙，也很難不優先考慮對方的邀約。"
+],
+kind:"text",scene:null,scores:[4,3,1,2]
+},
+{
+q:"你們在群組裡討論事情，對方特別接住了你剛剛提出的冷門想法。你會？",
+options:[
+"覺得意見被採納很棒，繼續討論。",
+"私訊道謝，聊聊這個想法。",
+"會特別在意他為什麼記得我的發言。",
+"覺得彼此有種只有你們懂的默契。"
+],
+kind:"text",scene:null,scores:[4,2,1,3]
+},
+{
+q:"你收到一張手繪的小卡片，背面寫著「看到這個就想到你」。你會？",
+options:[
+"欣賞卡片，謝謝對方的心意。",
+"把卡片收好，覺得很有紀念價值。",
+"反覆讀那句話，猜想對方想到我的原因。",
+"把它放在常看得到的地方，常常想起對方。"
+],
+kind:"text",scene:null,scores:[2,3,1,4]
+},
+{
+q:"你們聊到未來想學的新技能，對方說：「那我們可以互相督促。」你會？",
+options:[
+"覺得是個好主意，先把目標列出來。",
+"答應一起試試，互相分享進度。",
+"會期待這變成你們固定的相處時間。",
+"已經開始想像很多次一起努力、一起完成的畫面。"
+],
+kind:"text",scene:null,scores:[2,4,3,1]
+}
+];
+
+const TIERS = [
+{min:20,max:27,title:"寒玉清心",poem:"「明鏡止水，塵埃不染。」",desc:"你的理智防線堪稱鋼鐵等級。面對愛情，你始終保有清晰的自我邊界與獨立判斷力，懂得愛人前先愛自己。對你而言，感情是人生的錦上添花，而非生存的唯一氧氣。"},
+{min:28,max:35,title:"霜枝問月",poem:"「遠望清輝，心有尺規。」",desc:"你擁有令人羨慕的清醒感，偶爾會被浪漫的氛圍觸動，但只要察覺不對勁，大腦的警報器就會立刻響起。你享受曖昧的溫度，卻從不輕易交出自己的主導權。"},
+{min:36,max:43,title:"微醺探春",poem:"「薄霧花開，步履仍穩。」",desc:"你在理性與感性之間取得了極佳的平衡。你願意為喜歡的人多走幾步路、多花一點心思，但心底始終留著一條退路。這種微醺卻不失控的狀態，是最舒服的戀愛距離。"},
+{min:44,max:50,title:"雲端拾夢",poem:"「半步人間，半步雲霄。」",desc:"你的內心已經開始冒出不少粉紅色泡泡了！你容易因為對方一個微小的舉動而開心一整天，腦補能力正在穩定成長中。偶爾提醒自己深呼吸，別把所有細節都過度解讀喔。"},
+{min:51,max:57,title:"春蠶織繭",poem:"「絲絲入扣，自築溫柔。」",desc:"一旦動了心，你就會默默把對方編進自己的日常裡。你習慣替對方著想、甚至悄悄修改自己的步調去配合他。你的溫柔很珍貴，記得別在織繭的過程中忘了留一扇給自己的窗。"},
+{min:58,max:65,title:"踏雪尋香",poem:"「不問歸期，只逐微光。」",desc:"你的戀愛腦指數已經相當顯著！只要為了喜歡的人，繞遠路、熬夜、改變習慣對你來說都不算辛苦。你享受那種全心投入的悸動，但也容易在不知不覺中忽略自己的真實需求。"},
+{min:66,max:73,title:"傾城赴約",poem:"「萬千人海，唯君一人。」",desc:"愛情對你而言是一場盛大的宗教儀式。一旦認定了對方，你的世界便開始圍繞著他旋轉，甚至連理智都在為情感服務。這份炙熱十分動人，但請記得留一點餘地給未來的自己。"},
+{min:74,max:80,title:"浮生盡醉",poem:"「一往情深，萬劫不悔。」",desc:"恭喜你榮登「詩意戀愛腦」的最高殿堂！你簡直是用靈魂在談戀愛，對方的一顰一笑都能左右你的晴雨表。雖然這份純粹非常罕見，但還是溫柔地提醒你：偶爾也要醒來喝口水、照顧好自己喔！"}
+];
+
+const SCENES = {
+chat1:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#f3eaf0"/>
+<text x="28" y="38" font-size="18" fill="#806d7d">聊天紀錄　·　18:42</text>
+<text x="28" y="70" font-size="13" fill="#a18e9b">對方</text>
+<rect x="28" y="82" width="420" height="58" rx="18" fill="#fff" stroke="#e7d8e0"/>
+<text x="50" y="118" font-size="19" fill="#594e59">今天市集人好多，你有拍到什麼嗎？</text>
+<text x="672" y="165" text-anchor="end" font-size="13" fill="#9b8291">我</text>
+<rect x="250" y="176" width="420" height="58" rx="18" fill="#dcebe7"/>
+<text x="270" y="212" font-size="19" fill="#4d665f">有啊！還拍到一隻超有戲的狗 😂</text>
+<text x="28" y="265" font-size="13" fill="#a18e9b">對方</text>
+<rect x="28" y="273" width="390" height="28" rx="14" fill="#fff"/>
+<text x="45" y="293" font-size="15" fill="#594e59">牠表情跟你有點像欸！</text>
+</svg>`,
+chat2:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#edf0f7"/>
+<text x="28" y="38" font-size="18" fill="#727d9a">聊天紀錄　·　21:06</text>
+<text x="28" y="70" font-size="13" fill="#8992a9">對方</text>
+<rect x="28" y="82" width="390" height="58" rx="18" fill="#fff"/>
+<text x="50" y="118" font-size="19" fill="#515c77">今天回家路上看到漂亮的夕陽</text>
+<text x="672" y="165" text-anchor="end" font-size="13" fill="#8992a9">我</text>
+<rect x="270" y="176" width="400" height="58" rx="18" fill="#dce8f4"/>
+<text x="290" y="212" font-size="19" fill="#52677e">這個顏色真的很像你會喜歡的！</text>
+<text x="28" y="265" font-size="13" fill="#8992a9">對方</text>
+<rect x="28" y="273" width="360" height="28" rx="14" fill="#fff"/>
+<text x="45" y="293" font-size="15" fill="#515c77">下次看到再一起去看吧</text>
+</svg>`,
+chat3:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#f8eee9"/>
+<text x="28" y="38" font-size="18" fill="#a27c78">聊天紀錄　·　23:18</text>
+<text x="28" y="70" font-size="13" fill="#b08e88">對方</text>
+<rect x="28" y="82" width="420" height="58" rx="18" fill="#fff"/>
+<text x="50" y="118" font-size="19" fill="#6b5755">今天看起來有點累，還好嗎？</text>
+<text x="672" y="165" text-anchor="end" font-size="13" fill="#b08e88">我</text>
+<rect x="250" y="176" width="420" height="58" rx="18" fill="#f5dcd5"/>
+<text x="270" y="212" font-size="19" fill="#765b58">今天事情好多，腦袋快打結了</text>
+<text x="28" y="265" font-size="13" fill="#b08e88">對方</text>
+<rect x="28" y="273" width="400" height="28" rx="14" fill="#fff"/>
+<text x="45" y="293" font-size="15" fill="#6b5755">辛苦啦，需要我陪你聊聊嗎？</text>
+</svg>`,
+photo:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#f7e9e5"/>
+<rect x="230" y="24" width="240" height="258" rx="18" fill="#fff" stroke="#dfc1bb" stroke-width="6"/>
+<rect x="248" y="42" width="204" height="220" rx="10" fill="#dce9e7"/>
+<circle cx="300" cy="110" r="28" fill="#efc4aa"/>
+<circle cx="398" cy="110" r="28" fill="#e8bda4"/>
+<path d="M266 240 Q266 145 300 145 Q334 145 334 240Z" fill="#d99c9e"/>
+<path d="M364 240 Q364 145 398 145 Q432 145 432 240Z" fill="#8ea9bd"/>
+<text x="350" y="300" text-anchor="middle" font-size="18" fill="#806b68">相簿裡的一張合照</text>
+</svg>`,
+crossroad:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#e9f0eb"/>
+<path d="M285 310 Q300 220 190 145 L90 85 L160 45 Q260 120 350 165 Q440 120 540 45 L610 85 L510 145 Q400 220 415 310Z" fill="#d9c8ad"/>
+<path d="M350 310 L350 170" stroke="#fff" stroke-width="5" stroke-dasharray="12 12"/>
+<circle cx="322" cy="125" r="24" fill="#edc2a8"/>
+<circle cx="380" cy="125" r="24" fill="#e7bda5"/>
+<path d="M294 155 Q322 140 345 158 L350 225 H280Z" fill="#d99d9e"/>
+<path d="M355 158 Q380 140 406 155 L420 225 H355Z" fill="#91aec0"/>
+<text x="350" y="275" text-anchor="middle" font-size="18" fill="#62776b">走到路口，準備各自回家</text>
+</svg>`,
+music:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#eeeaf6"/>
+<rect x="220" y="35" width="260" height="230" rx="20" fill="#fff" stroke="#d8cde8" stroke-width="5"/>
+<circle cx="350" cy="130" r="65" fill="#c9b9df"/>
+<circle cx="350" cy="130" r="15" fill="#fff"/>
+<path d="M405 68 V155 Q405 185 375 185 Q355 185 355 166 Q355 145 382 145 Q392 145 397 150 V88 L455 75 V145 Q455 175 425 175 Q405 175 405 156" fill="#8f7cad"/>
+<text x="350" y="235" text-anchor="middle" font-size="18" fill="#6d5b85">群組猜歌時的意外默契</text>
+</svg>`,
+rain:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#e9f0f5"/>
+<path d="M100 95 Q100 35 160 45 Q190 0 235 40 Q285 25 295 90Z" fill="#c4d1dc"/>
+<path d="M380 85 Q390 20 450 35 Q490 -5 530 45 Q590 30 600 90Z" fill="#c4d1dc"/>
+<path d="M160 115 L145 155 M240 125 L225 165 M460 115 L445 155 M540 125 L525 165" stroke="#9db7ce" stroke-width="7" stroke-linecap="round"/>
+<path d="M350 80 Q220 75 180 170 Q350 200 520 170 Q480 75 350 80Z" fill="#d88f98"/>
+<path d="M350 80 L350 225" stroke="#806a77" stroke-width="7"/>
+<circle cx="305" cy="165" r="24" fill="#edc2a8"/>
+<circle cx="390" cy="165" r="24" fill="#e8bda4"/>
+<path d="M275 190 L335 190 L340 260 L270 260Z" fill="#d99d9e"/>
+<path d="M360 190 L420 190 L430 260 L355 260Z" fill="#8faabd"/>
+<text x="350" y="292" text-anchor="middle" font-size="18" fill="#64798b">雨突然落下，傘下的距離縮短了</text>
+</svg>`,
+card:`<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+<rect width="700" height="310" rx="22" fill="#f6eee7"/>
+<rect x="190" y="24" width="320" height="255" rx="15" fill="#fffaf1" stroke="#dfc8a9" stroke-width="5" transform="rotate(-3 350 150)"/>
+<path d="M350 80 C320 45 270 85 350 145 C430 85 380 45 350 80Z" fill="#e6a3a2"/>
+<text x="350" y="190" text-anchor="middle" font-size="22" fill="#8b7069">看到這個就想到你</text>
+<text x="350" y="230" text-anchor="middle" font-size="15" fill="#b09b8e">— 一張手繪小卡片 —</text>
+</svg>`
+};
+
+const answers = Array(QUESTIONS.length).fill(null);
+let current = 0;
+const $ = id => document.getElementById(id);
+
+function show(id){
+ ["intro","quiz","result"].forEach(x => $(x).classList.toggle("hidden",x!==id));
+}
+
+function renderQuestion(){
+ const item=QUESTIONS[current];
+ $("progressLabel").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 20`;
+ $("percent").textContent=`${Math.round((current+1)/20*100)}%`;
+ $("bar").style.width=`${(current+1)/20*100}%`;
+ $("qNum").textContent=`NO. ${String(current+1).padStart(2,"0")}`;
+ $("question").textContent=item.q;
+
+ const scene=$("scene");
+ scene.innerHTML="";
+ if(item.kind==="image"){
+  scene.classList.remove("hidden");
+  scene.innerHTML=SCENES[item.scene];
+ }else{
+  scene.classList.add("hidden");
+ }
+
+ $("answers").innerHTML="";
+ ["A","B","C","D"].forEach((letter,i)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="answer"+(answers[current]===i?" selected":"");
+  button.setAttribute("aria-pressed",answers[current]===i?"true":"false");
+
+  const badge=document.createElement("span");
+  badge.className="letter";
+  badge.textContent=letter;
+
+  const label=document.createElement("span");
+  label.textContent=item.options[i];
+
+  button.append(badge,label);
+  button.addEventListener("click",()=>{
+   answers[current]=i;
+   renderQuestion();
+  });
+  $("answers").appendChild(button);
+ });
+
+ $("prev").disabled=current===0;
+ $("next").disabled=answers[current]===null;
+ $("next").textContent=current===QUESTIONS.length-1?"查看結果 ✦":"下一題 →";
+ $("savedHint").textContent=answers[current]===null?"選擇一個最像你的答案":"已記錄你的選擇";
+}
+
+function finish(){
+ const total=answers.reduce((sum,choice,index)=>sum+QUESTIONS[index].scores[choice],0);
+ const tier=TIERS.find(t=>total>=t.min&&total<=t.max)||TIERS[TIERS.length-1];
+
+ $("tierName").textContent=tier.title;
+ $("tierPoem").textContent=tier.poem;
+ $("score").textContent=total;
+ $("meterFill").style.width=`${total/80*100}%`;
+ $("description").textContent=tier.desc;
+ $("rangeText").textContent=`你的分數落在「${tier.title}」區間（${tier.min}–${tier.max} 分）。這是輕鬆自我觀察的小測驗，不是心理診斷，也不代表你固定不變的樣子。`;
+
+ show("result");
+}
+
+$("start").addEventListener("click",()=>{
+ current=0;
+ show("quiz");
+ renderQuestion();
+});
+
+$("prev").addEventListener("click",()=>{
+ if(current>0){
+  current--;
+  renderQuestion();
+ }
+});
+
+$("next").addEventListener("click",()=>{
+ if(answers[current]===null)return;
+ if(current<QUESTIONS.length-1){
+  current++;
+  renderQuestion();
+ }else if(answers.every(v=>v!==null)){
+  finish();
+ }
+});
+
+$("restart").addEventListener("click",()=>{
+ answers.fill(null);
+ current=0;
+ show("intro");
+});
+</script>
+</body>
+</html>
